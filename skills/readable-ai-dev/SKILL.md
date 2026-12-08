@@ -1,5 +1,5 @@
 ---
-name: engineering-writing
+name: readable-ai-dev
 description: How to write the text around code - code comments and Javadoc, ADRs, PR descriptions, PR and review comments, and commit messages. Use whenever writing or editing any of these, e.g. "add a comment", "write an ADR", "supersede the ADR", "update the PR description", "reply on the PR", "write the commit message".
 ---
 

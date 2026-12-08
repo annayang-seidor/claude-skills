@@ -51,48 +51,50 @@ Good:
 
 ## ADRs
 
-- Never rewrite an accepted ADR. Keep its text and append ` (superseded by ADR-NNN)` to the end of each line a later decision replaces. In a table row, put it inside the last cell, before the closing `|`, so the table still renders.
-- Put the new decisions in a new ADR. Then point any docs or code comments that referenced the replaced lines to the new ADR, and add it to the project's ADR index.
+- One decision per ADR, so each one stays short and can be superseded on its own.
+- Filename: `ADR-NNNN_kebab-case-name.md` (4-digit number, never reused), e.g. `ADR-0005_token-cache.md`.
+- If the repo already has an ADR format, follow it; use this template only for new ADR sets.
 - Explain the reason and the concept, not the implementation: no class names, method signatures or line-level detail unless the decision is about them.
-- A proposed (not yet accepted) ADR may still be edited in place.
+- Never rewrite an accepted ADR. Keep its text, set its Status to `Superseded by ADR-NNNN`, and append ` (superseded by ADR-NNNN)` to the end of each line the new decision replaces. In a table row, put it inside the last cell, before the closing `|`, so the table still renders. Then point docs or code comments that referenced the replaced lines to the new ADR, and add it to the project's ADR index.
+- A Proposed ADR may still be edited in place.
 
 Template:
 
 ```markdown
----
-status: proposed
-date: YYYY-MM-DD
-deciders: <team / roles>
-consulted: <people or none>
-ticket: <ticket key>
-supersedes: <ADR-NNN lines, or none>
----
+# ADR-NNNN: Title
 
-# ADR-NNN: <title>
+- Status: Proposed | Accepted | Superseded by ADR-NNNN
+- Date: YYYY-MM-DD
+- Made by: dev - name, reviewer - name, pm - name
+- Task: Tn / TICKET-123
+- Supersedes: ADR-NNNN (lines marked), or none
 
-## Context and Problem Statement
-<2-4 sentences: what forced a decision.>
+## Context
 
-## Decision Drivers
-- <driver>
+What forces the choice, in 2-5 sentences. Mark unverified facts with (unverified).
 
-## Decisions
+## Options
 
-### 1. <decision in a few words>
-<What we do, in 1-3 sentences.>
+1. **Option A**: what it is. Pros / cons in one or two lines.
+2. **Option B**: what it is. Pros / cons in one or two lines.
 
-**Why:** <the reason.>
+## Decision
 
-**Rejected:** <alternative, and why not.>
-
-**Trade-off:** <only if there is one.>
+**Option N**, because <the main reason>. <Trade-off we accept, if any.>
 
 ## Consequences
-- <what people must do or know now>
 
-## Confirmation
-- <how we know it holds: tests, checks, a manual step>
+- What people must do or know now: deploy steps, follow-up tickets, what gets harder.
 ```
+
+- Made by: roles are only `dev`, `reviewer` or `pm`, each followed by a name. List only the people who actually decided.
+
+Clarify before writing. Ask in one round of questions when any of these is unclear, instead of guessing:
+- who made the decision (role from dev / reviewer / pm, and name); never invent a name;
+- status: Proposed, or already accepted (by whom, when);
+- the task or ticket;
+- which options were really considered, and which one was chosen; if none was chosen yet, write it as Proposed without a Decision section;
+- facts that can't be checked in the code, specs or docs: ask, or mark them (unverified).
 
 ## PR descriptions
 

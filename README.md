@@ -11,7 +11,7 @@ Personal [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills
 Link a skill into your global skills folder:
 
 ```sh
-git clone <this repo> ~/o/claude-skills
+git clone git@github.com:annayang-seidor/claude-skills.git ~/o/claude-skills
 ln -s ~/o/claude-skills/skills/engineering-writing ~/.claude/skills/engineering-writing
 ```
 
